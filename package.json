@@ -1,0 +1,49 @@
+{
+  "name": "@yault/aesp-ows-gateway",
+  "version": "0.1.0",
+  "description": "AESP Policy Gateway for Open Wallet Standard — AI agent spend governance over OWS wallets",
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "bin": {
+    "aesp-ows": "dist/mcp/stdio-server.js"
+  },
+  "exports": {
+    ".": "./dist/index.js",
+    "./mcp": "./dist/mcp/server.js",
+    "./bridge": "./dist/ows-bridge.js",
+    "./policy": "./dist/policy-gate.js",
+    "./x402": "./dist/x402-client.js"
+  },
+  "scripts": {
+    "build": "tsc",
+    "demo": "npx tsx demo/demo.ts",
+    "demo:budget": "npx tsx demo/scenario-budget.ts",
+    "demo:x402": "npx tsx demo/scenario-x402.ts",
+    "demo:review": "npx tsx demo/scenario-review.ts",
+    "start": "node dist/mcp/stdio-server.js"
+  },
+  "dependencies": {
+    "@open-wallet-standard/core": "^1.2.0",
+    "@yault/aesp": "^0.2.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.3",
+    "tsx": "^4.19.0",
+    "@types/node": "^22.0.0"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "license": "Apache-2.0",
+  "keywords": [
+    "ows",
+    "open-wallet-standard",
+    "aesp",
+    "ai-agent",
+    "policy-engine",
+    "x402",
+    "micropayments",
+    "mcp"
+  ]
+}
